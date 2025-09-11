@@ -1,0 +1,227 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+  <!-- Header -->
+  <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+    <div class="px-6 py-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Productivity Dashboard</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-1">Track your freelance work and earnings</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <%= link_to boards_path, class: "flex items-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors" do %>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            <span>View Boards</span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-6 py-8">
+    <!-- Key Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <!-- Total Boards -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6 card-hover animate-slide-in-up" style="animation-delay: 0.1s">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Boards</p>
+            <p class="text-3xl font-bold text-gray-900 dark:text-white"><%= @total_boards %></p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Active projects</p>
+          </div>
+          <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full animate-pulse-slow">
+            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Cards -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6 card-hover animate-slide-in-up" style="animation-delay: 0.2s">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Tasks</p>
+            <p class="text-3xl font-bold text-gray-900 dark:text-white"><%= @total_cards %></p>
+            <p class="text-sm text-green-600 dark:text-green-400 mt-1">
+              <%= @completed_cards %> completed
+            </p>
+          </div>
+          <div class="bg-green-100 dark:bg-green-900 p-3 rounded-full animate-pulse-slow">
+            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time Spent -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6 card-hover animate-slide-in-up" style="animation-delay: 0.3s">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Time Spent</p>
+            <p class="text-3xl font-bold text-gray-900 dark:text-white"><%= @total_time_spent %>h</p>
+            <p class="text-sm text-blue-600 dark:text-blue-400 mt-1">
+              Est: <%= @total_estimated_time %>h
+            </p>
+          </div>
+          <div class="bg-purple-100 dark:bg-purple-900 p-3 rounded-full animate-pulse-slow">
+            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earnings -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6 card-hover animate-slide-in-up" style="animation-delay: 0.4s">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Earnings</p>
+            <p class="text-3xl font-bold text-gray-900 dark:text-white">$<%= sprintf("%.2f", @total_earned) %></p>
+            <p class="text-sm text-green-600 dark:text-green-400 mt-1">
+              Potential: $<%= sprintf("%.2f", @potential_earnings) %>
+            </p>
+          </div>
+          <div class="bg-yellow-100 dark:bg-yellow-900 p-3 rounded-full animate-pulse-slow">
+            <svg class="w-6 h-6 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="bg-gradient-to-r from-purple-500 to-indigo-600 p-2 rounded-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">🤖 AI Insights</h3>
+        </div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">
+          <% ai_usage_percentage = @total_cards > 0 ? ((@ai_analyzed_cards.to_f / @total_cards) * 100).round : 0 %>
+          <span class="bg-gradient-to-r from-purple-500 to-indigo-600 bg-clip-text text-transparent font-semibold"><%= ai_usage_percentage %>% AI-powered</span>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border border-purple-200 dark:border-purple-700 rounded-lg p-4">
+          <div class="text-2xl font-bold text-purple-700 dark:text-purple-300"><%= @ai_analyzed_cards %></div>
+          <div class="text-sm text-purple-600 dark:text-purple-400">Tasks analyzed by AI</div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
+          <div class="text-2xl font-bold text-blue-700 dark:text-blue-300"><%= @ai_suggested_cards || 0 %></div>
+          <div class="text-sm text-blue-600 dark:text-blue-400">AI suggestions generated</div>
+        </div>
+        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-200 dark:border-indigo-700 rounded-lg p-4">
+          <% avg_priority = @total_cards > 0 ? Card.joins(list: :board).where(boards: { user_id: @user.id }).where.not(priority: nil).average(:priority)&.round(1) || 0 : 0 %>
+          <div class="text-2xl font-bold text-indigo-700 dark:text-indigo-300"><%= avg_priority %>/5</div>
+          <div class="text-sm text-indigo-600 dark:text-indigo-400">Average task priority</div>
+        </div>
+      </div>
+      
+      <% if ai_usage_percentage < 50 %>
+        <div class="mt-4 p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-700 rounded-lg">
+          <div class="text-sm text-amber-800 dark:text-amber-200">
+            💡 <strong>Tip:</strong> Use AI analysis on more tasks to get better insights and time estimates!
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Charts and Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+      <!-- Weekly Productivity -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Weekly Productivity</h3>
+        <div class="space-y-4">
+          <% @weekly_productivity.each do |week| %>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-600 dark:text-gray-400"><%= week[:week] %></span>
+              <div class="flex items-center space-x-4">
+                <span class="text-sm text-gray-900 dark:text-white"><%= week[:cards_completed] %> tasks</span>
+                <span class="text-sm text-blue-600 dark:text-blue-400"><%= week[:time_spent] %>h</span>
+                <span class="text-sm font-medium text-green-600 dark:text-green-400">$<%= sprintf("%.2f", week[:earnings]) %></span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Priority Distribution -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Task Priority Distribution</h3>
+        <div class="space-y-3">
+          <% (1..5).each do |priority| %>
+            <% count = @priority_distribution[priority] || 0 %>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="text-yellow-600 dark:text-yellow-400">
+                  <%= "★" * priority + "☆" * (5 - priority) %>
+                </span>
+                <span class="text-sm text-gray-600 dark:text-gray-400">Priority <%= priority %></span>
+              </div>
+              <span class="text-sm font-medium text-gray-900 dark:text-white"><%= count %></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Usage Stats -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-8">
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">AI Assistant Usage</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-blue-600 dark:text-blue-400"><%= @ai_analyzed_cards %></div>
+          <div class="text-sm text-gray-600 dark:text-gray-400">Tasks Analyzed</div>
+          <div class="text-xs text-gray-500 dark:text-gray-500 mt-1">Priority & time estimation</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-purple-600 dark:text-purple-400"><%= @ai_suggested_cards %></div>
+          <div class="text-sm text-gray-600 dark:text-gray-400">AI Suggestions</div>
+          <div class="text-xs text-gray-500 dark:text-gray-500 mt-1">Improvements & subtasks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Activity</h3>
+      <% if @recent_cards.any? %>
+        <div class="space-y-3">
+          <% @recent_cards.each do |card| %>
+            <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div class="flex items-center space-x-3">
+                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                <div>
+                  <div class="font-medium text-gray-900 dark:text-white"><%= card.title %></div>
+                  <div class="text-sm text-gray-600 dark:text-gray-400">
+                    <%= card.list.board.title %> • <%= card.list.title %>
+                  </div>
+                </div>
+              </div>
+              <div class="text-sm text-gray-500 dark:text-gray-400">
+                <%= time_ago_in_words(card.updated_at) %> ago
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <svg class="w-12 h-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <p class="text-gray-500 dark:text-gray-400">No recent activity</p>
+          <p class="text-sm text-gray-400 dark:text-gray-500 mt-1">Start creating tasks to see your activity here</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,158 @@
+<div data-controller="modal" class="hidden fixed inset-0 z-50" id="card-modal-<%= card.id %>">
+  <div data-modal-target="overlay" data-action="click->modal#overlayClick keydown->modal#keydown" class="modal-overlay"></div>
+  
+  <!-- Mobile: Fullscreen Drawer -->
+  <div data-modal-target="panel" class="modal-panel">
+    <!-- Mobile Header -->
+    <div class="md:hidden flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Edit Card</h3>
+      <button class="flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300" data-action="click->modal#close" aria-label="Close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Desktop Header -->
+    <div class="hidden md:block p-4 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Edit Card</h3>
+        <button class="flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300" data-action="click->modal#close" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-6">
+      <%= form_with model: card, url: board_list_card_path(card.list.board, card.list, card), method: :patch, data: { turbo_frame: "_top" }, id: dom_id(card, :form) do |f| %>
+        <div class="space-y-6">
+          <!-- Title Field -->
+          <div>
+            <%= f.label :title, "Card Title", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+            <%= f.text_field :title, class: "form-input", placeholder: "Enter a descriptive title for this task" %>
+          </div>
+
+          <!-- Description Field -->
+          <div>
+            <%= f.label :description, "Description", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+            <%= f.text_area :description, rows: 4, class: "form-textarea", placeholder: "Describe what needs to be done..." %>
+          </div>
+
+          <!-- Notes Field -->
+          <div>
+            <%= f.label :notes, "Notes", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+            <%= f.text_area :notes, rows: 3, class: "form-textarea", placeholder: "Add any additional notes or context..." %>
+          </div>
+
+          <!-- Due Date Field -->
+          <div>
+            <%= f.label :due_date, "Due Date", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+            <%= f.date_field :due_date, class: "form-input" %>
+          </div>
+
+          <!-- Priority and Time Estimation Row -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Priority Field -->
+            <div>
+              <%= f.label :priority, "Priority", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+              <%= f.select :priority, options_for_select([
+                ['☆☆☆☆☆ (1)', 1],
+                ['★★☆☆☆ (2)', 2],
+                ['★★★☆☆ (3)', 3],
+                ['★★★★☆ (4)', 4],
+                ['★★★★★ (5)', 5]
+              ], card.priority), { prompt: "Select priority" }, { class: "form-select" } %>
+            </div>
+
+            <!-- Estimated Hours Field -->
+            <div>
+              <%= f.label :estimated_hours, "Estimated Hours", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+              <%= f.number_field :estimated_hours, step: 0.5, min: 0.5, max: 1000, class: "form-input", placeholder: "e.g. 2.5" %>
+            </div>
+          </div>
+
+          <!-- Time Spent Field -->
+          <div>
+            <%= f.label :time_spent, "Time Spent (hours)", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+            <%= f.number_field :time_spent, step: 0.5, min: 0, class: "form-input", placeholder: "e.g. 1.5" %>
+          </div>
+
+          <!-- Value Display -->
+          <% if card.estimated_hours.present? && card.list.board.user.hourly_rate.present? %>
+            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+              <div class="text-sm text-blue-800 dark:text-blue-200">
+                <strong>Estimated Value:</strong> $<%= sprintf("%.2f", card.total_value) %>
+                <span class="text-xs text-blue-600 dark:text-blue-400 ml-2">
+                  (<%= card.estimated_hours_display %> × $<%= sprintf("%.2f", card.list.board.user.hourly_rate) %>/hour)
+                </span>
+              </div>
+          </div>
+          <% end %>
+
+          <!-- AI Suggestions Section -->
+          <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-lg font-semibold text-gray-900 dark:text-white">AI Assistant</h4>
+              <div class="flex flex-wrap gap-2">
+                <%= button_to analyze_board_list_card_path(card.list.board, card.list, card), method: :post, form: { data: { controller: "loading-button", action: "submit->loading-button#start", turbo_frame: "_top" } }, class: "btn-primary text-sm px-3 py-2 hover-scale", title: "Analyze task priority and time", 'aria-label': "Analyze Task" do %>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                  </svg>
+                  <span data-loading-button-target="label">Analyze</span>
+                  <svg data-loading-button-target="spinner" class="hidden animate-spin h-4 w-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                <% end %>
+                <%= button_to suggest_subtasks_board_list_card_path(card.list.board, card.list, card), method: :post, form: { data: { controller: "loading-button", action: "submit->loading-button#start", turbo_frame: "_top" } }, class: "btn-success text-sm px-3 py-2 hover-scale", title: "Break down into subtasks", 'aria-label': "Suggest Subtasks" do %>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                  </svg>
+                  <span data-loading-button-target="label">Subtasks</span>
+                  <svg data-loading-button-target="spinner" class="hidden animate-spin h-4 w-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                <% end %>
+                <%= button_to suggest_board_list_card_path(card.list.board, card.list, card), method: :post, form: { data: { controller: "loading-button", action: "submit->loading-button#start", turbo_frame: "_top" } }, class: "btn-warning text-sm px-3 py-2 hover-scale", title: "Improve this task description", 'aria-label': "Get AI Suggestions" do %>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  <span data-loading-button-target="label">Improve</span>
+                  <svg data-loading-button-target="spinner" class="hidden animate-spin h-4 w-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                <% end %>
+                <%= button_to suggest_due_date_board_list_card_path(card.list.board, card.list, card), method: :post, form: { data: { controller: "loading-button", action: "submit->loading-button#start", turbo_frame: "_top" } }, class: "bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-3 py-2 rounded-md font-medium transition-colors hover-scale", title: "AI suggests realistic due date", 'aria-label': "Suggest Due Date" do %>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  <span data-loading-button-target="label">Due Date</span>
+                  <svg data-loading-button-target="spinner" class="hidden animate-spin h-4 w-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+              <% end %>
+              </div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+              <div class="text-sm text-gray-600 dark:text-gray-300">
+                <%= simple_format(card.ai_suggestions.presence || "No AI analysis yet. Use the buttons above to:\n• Analyze task priority and time estimation\n• Break down into subtasks\n• Improve the task description") %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="md:hidden border-t border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-800">
+      <div class="flex space-x-3">
+        <button type="button" class="flex-1 px-4 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors" data-action="click->modal#close">Cancel</button>
+        <button type="submit" form="<%= dom_id(card, :form) %>" class="flex-1 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Save</button>
+      </div>
+    </div>
+
+    <!-- Desktop Footer -->
+    <div class="hidden md:block border-t border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-800">
+      <div class="flex items-center justify-end space-x-3">
+        <button type="button" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors" data-action="click->modal#close">Cancel</button>
+        <button type="submit" form="<%= dom_id(card, :form) %>" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

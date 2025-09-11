@@ -1,0 +1,17 @@
+<div class="p-6 max-w-xl">
+  <h1 class="text-2xl font-bold mb-4">Import from GitHub</h1>
+  <p class="text-sm text-gray-600 mb-4">Enter a repository in the form <code>username/repo</code>.</p>
+  <%= form_with url: import_board_path(@board), method: :post, local: true do |f| %>
+    <div class="mb-4">
+      <%= label_tag :repo, "Repository", class: "block text-sm font-medium" %>
+      <%= text_field_tag :repo, nil, placeholder: "username/repo", class: "mt-1 block w-full border rounded p-2" %>
+    </div>
+    <%= submit_tag "Import", class: "px-3 py-2 rounded bg-blue-600 text-white" %>
+  <% end %>
+
+  <div class="mt-4">
+    <%= link_to "Back", @board, class: "px-3 py-1 rounded bg-gray-100" %>
+  </div>
+</div>
+
+

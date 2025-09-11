@@ -1,0 +1,52 @@
+<%= form_with(model: board, class: "space-y-6") do |form| %>
+  <% if board.errors.any? %>
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+      <h2 class="font-semibold"><%= pluralize(board.errors.count, "error") %> prohibited this board from being saved:</h2>
+      <ul class="mt-2 list-disc list-inside">
+        <% board.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-2">
+    <%= form.label :title, "Project Name", class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :title, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder: "Enter your project name" %>
+  </div>
+
+  <%= form.hidden_field :user_id, value: current_user.id %>
+
+  <% if defined?(@templates) && @templates.present? %>
+    <div class="space-y-3">
+      <label class="block text-sm font-medium text-gray-700">🚀 Quick Start Templates</label>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+          <%= radio_button_tag :template_key, "", true, class: "mr-2" %>
+          <div>
+            <div class="font-medium">📋 Blank Board</div>
+            <div class="text-sm text-gray-500">Start from scratch</div>
+          </div>
+        </label>
+        <% begin %>
+          <% @templates.each do |template| %>
+            <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <%= radio_button_tag :template_key, template["key"], false, class: "mr-2" %>
+              <div>
+                <div class="font-medium"><%= template["icon"] %> <%= template["name"] %></div>
+              <div class="text-sm text-gray-500"><%= template["task_count"] %> tasks • ~<%= template["total_hours"] %>h</div>
+            </div>
+          </label>
+          <% end %>
+        <% rescue => e %>
+          <div class="text-red-500 text-sm p-3">Templates temporarily unavailable</div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="flex gap-3">
+    <%= form.submit "Create Board", class: "bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    <%= link_to "Cancel", boards_path, class: "bg-gray-200 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-300" %>
+  </div>
+<% end %>

@@ -1,0 +1,22 @@
+<div class="p-6 space-y-4">
+  <%= render @card %>
+
+  <% if @card.list.board.user_id == current_user.id %>
+    <div>
+      <%= button_to "Get AI Suggestions", suggest_board_list_card_path(@card.list.board, @card.list, @card), method: :post, class: "px-3 py-1 rounded bg-purple-600 text-white" %>
+    </div>
+  <% end %>
+
+  <div id="ai-suggestions" class="bg-gray-50 rounded p-3">
+    <h3 class="font-semibold mb-2">AI Suggestions</h3>
+    <div data-controller="ai-suggestions">
+      <%= simple_format(@card.ai_suggestions.presence || "No suggestions yet.") %>
+    </div>
+  </div>
+
+  <div>
+    <%= link_to "Edit this card", edit_board_list_card_path(@card.list.board, @card.list, @card), class: "px-3 py-1 rounded bg-gray-100" %>
+    <%= link_to "Back to board", board_path(@card.list.board), class: "px-3 py-1 rounded bg-gray-100" %>
+    <%= button_to "Destroy this card", board_list_card_path(@card.list.board, @card.list, @card), method: :delete, class: "px-3 py-1 rounded bg-red-500 text-white" %>
+  </div>
+</div>

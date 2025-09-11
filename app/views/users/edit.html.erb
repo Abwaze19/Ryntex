@@ -1,0 +1,24 @@
+<div class="p-6 max-w-xl">
+  <h1 class="text-2xl font-bold mb-4">User Settings</h1>
+
+  <%= form_with model: @user, url: edit_user_path, method: :put, local: true do |f| %>
+    <div class="mb-4">
+      <%= f.label :github_token, class: "block text-sm font-medium" %>
+      <%= f.password_field :github_token, class: "mt-1 block w-full border rounded p-2" %>
+      <p class="text-xs text-gray-500 mt-1">Personal access token with repo access.</p>
+    </div>
+    
+    <div class="mb-4">
+      <%= f.label :hourly_rate, "Hourly Rate ($)", class: "block text-sm font-medium" %>
+      <%= f.number_field :hourly_rate, step: 0.01, min: 0, class: "mt-1 block w-full border rounded p-2" %>
+      <p class="text-xs text-gray-500 mt-1">Your hourly rate for invoice generation (default: $50.00).</p>
+    </div>
+    <%= f.submit "Save", class: "px-3 py-2 rounded bg-blue-600 text-white" %>
+  <% end %>
+
+  <div class="mt-4">
+    <%= link_to "Back", boards_path, class: "px-3 py-1 rounded bg-gray-100" %>
+  </div>
+</div>
+
+

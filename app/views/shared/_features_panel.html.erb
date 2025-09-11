@@ -1,0 +1,81 @@
+<!-- Features Help Panel -->
+<div id="features-panel" class="fixed top-4 left-4 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 max-w-sm z-50 hidden">
+  <div class="flex items-center justify-between mb-3">
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">🚀 Features Guide</h3>
+    <button onclick="document.getElementById('features-panel').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  
+  <div class="space-y-3 text-sm">
+    <div class="border-b border-gray-200 dark:border-gray-600 pb-2">
+      <h4 class="font-medium text-gray-900 dark:text-white mb-2">🎯 Card Actions</h4>
+      <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+        <li>• <strong>Double-click</strong> card title to edit inline</li>
+        <li>• <strong>Hover</strong> cards to see action buttons</li>
+        <li>• <strong>Click</strong> anywhere on card to open details</li>
+        <li>• <strong>Drag & drop</strong> to move between lists</li>
+      </ul>
+    </div>
+    
+    <div class="border-b border-gray-200 dark:border-gray-600 pb-2">
+      <h4 class="font-medium text-gray-900 dark:text-white mb-2">🤖 AI Features</h4>
+      <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+        <li>• <strong>AI Templates</strong> - Click "Add Template" button</li>
+        <li>• <strong>Smart Due Dates</strong> - Purple calendar icon</li>
+        <li>• <strong>AI Suggestions</strong> - Purple lightbulb icon</li>
+        <li>• <strong>Smart Timeline</strong> - Blue timeline button</li>
+      </ul>
+    </div>
+    
+    <div class="border-b border-gray-200 dark:border-gray-600 pb-2">
+      <h4 class="font-medium text-gray-900 dark:text-white mb-2">⌨️ Keyboard Shortcuts</h4>
+      <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+        <li>• <strong>N</strong> - Create new card</li>
+        <li>• <strong>/</strong> - Focus search</li>
+        <li>• <strong>D</strong> - Toggle dark mode</li>
+        <li>• <strong>A</strong> - Archive completed cards</li>
+        <li>• <strong>Esc</strong> - Close modals</li>
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="font-medium text-gray-900 dark:text-white mb-2">📱 Mobile Features</h4>
+      <ul class="space-y-1 text-gray-600 dark:text-gray-400">
+        <li>• <strong>Swipe right</strong> - Open sidebar</li>
+        <li>• <strong>Swipe left</strong> - Close sidebar</li>
+        <li>• <strong>Touch & drag</strong> - Move cards</li>
+        <li>• <strong>Long press</strong> - Context menu</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-600">
+    <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
+      Press <kbd class="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">?</kbd> to toggle this panel
+    </p>
+  </div>
+</div>
+
+<!-- Features Toggle Button -->
+<button 
+  onclick="document.getElementById('features-panel').classList.toggle('hidden')"
+  class="fixed bottom-4 right-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 shadow-lg z-40 transition-all duration-200 hover:scale-110"
+  title="Show Features Guide (Press ? key)"
+>
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+  </svg>
+</button>
+
+<script>
+// Toggle features panel with ? key
+document.addEventListener('keydown', (e) => {
+  if (e.key === '?' && !e.target.matches('input, textarea, [contenteditable]')) {
+    e.preventDefault()
+    document.getElementById('features-panel').classList.toggle('hidden')
+  }
+})
+</script>

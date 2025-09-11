@@ -1,0 +1,72 @@
+<%= turbo_stream.update "health-check-results" do %>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">🏥 Project Health Check</h3>
+      <div class="flex items-center space-x-2">
+        <div class="text-2xl font-bold <%= health_score_color(@health_data[:overall_score]) %>">
+          <%= @health_data[:overall_score] %>%
+        </div>
+        <div class="text-sm text-gray-500 dark:text-gray-400">Overall Health</div>
+      </div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Timeline Risk -->
+      <div class="p-4 rounded-lg <%= status_bg_color(@health_data[:timeline_risk][:status]) %>">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-sm font-medium text-gray-900 dark:text-white">📅 Timeline</div>
+          <div class="text-lg font-bold <%= status_text_color(@health_data[:timeline_risk][:status]) %>">
+            <%= @health_data[:timeline_risk][:score] %>%
+          </div>
+        </div>
+        <div class="text-xs text-gray-600 dark:text-gray-300">
+          <%= @health_data[:timeline_risk][:message] %>
+        </div>
+      </div>
+      
+      <!-- Budget Status -->
+      <div class="p-4 rounded-lg <%= status_bg_color(@health_data[:budget_status][:status]) %>">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-sm font-medium text-gray-900 dark:text-white">💰 Budget</div>
+          <div class="text-lg font-bold <%= status_text_color(@health_data[:budget_status][:status]) %>">
+            <%= @health_data[:budget_status][:score] %>%
+          </div>
+        </div>
+        <div class="text-xs text-gray-600 dark:text-gray-300">
+          <%= @health_data[:budget_status][:message] %>
+        </div>
+      </div>
+      
+      <!-- Client Satisfaction -->
+      <div class="p-4 rounded-lg <%= status_bg_color(@health_data[:client_satisfaction][:status]) %>">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-sm font-medium text-gray-900 dark:text-white">😊 Client</div>
+          <div class="text-lg font-bold <%= status_text_color(@health_data[:client_satisfaction][:status]) %>">
+            <%= @health_data[:client_satisfaction][:score] %>%
+          </div>
+        </div>
+        <div class="text-xs text-gray-600 dark:text-gray-300">
+          <%= @health_data[:client_satisfaction][:message] %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <% if @health_data[:overall_score] < 70 %>
+      <div class="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-lg">
+        <div class="text-sm text-amber-800 dark:text-amber-200">
+          💡 <strong>Quick Wins:</strong>
+          <% if @health_data[:client_satisfaction][:score] < 70 %>
+            Send a client update, 
+          <% end %>
+          <% if @health_data[:timeline_risk][:score] < 70 %>
+            review overdue tasks, 
+          <% end %>
+          <% if @health_data[:budget_status][:score] < 70 %>
+            check time estimates
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

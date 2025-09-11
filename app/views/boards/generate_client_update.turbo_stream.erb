@@ -1,0 +1,49 @@
+<%= turbo_stream.replace "client-update-modal" do %>
+  <div id="client-update-modal" class="fixed inset-0 z-50 overflow-y-auto" data-controller="modal">
+    <div class="flex items-center justify-center min-h-screen px-4">
+      <div class="fixed inset-0 bg-black opacity-50" data-action="click->modal#close"></div>
+      <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">📧 Client Update Ready</h3>
+          <button type="button" class="text-gray-400 hover:text-gray-600" data-action="click->modal#close">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Copy this message to send to your client:
+          </label>
+          <div class="relative">
+            <textarea 
+              id="client-update-text" 
+              class="w-full h-64 p-4 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+              readonly><%= @client_update %></textarea>
+            <button 
+              type="button" 
+              class="absolute top-2 right-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm"
+              onclick="navigator.clipboard.writeText(document.getElementById('client-update-text').value); this.textContent='Copied!'; setTimeout(() => this.textContent='Copy', 2000)">
+              Copy
+            </button>
+          </div>
+        </div>
+        
+        <div class="flex gap-3">
+          <button type="button" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300" data-action="click->modal#close">
+            Close
+          </button>
+          <a href="mailto:?subject=Project Update - <%= @board.title %>&body=<%= CGI.escape(@client_update) %>" 
+             class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+            📧 Open in Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<%= turbo_stream.append "body" do %>
+  <div id="client-update-modal"></div>
+<% end %>

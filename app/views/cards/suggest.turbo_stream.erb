@@ -1,0 +1,8 @@
+<%= turbo_stream.update "ai-suggestions" do %>
+  <div id="ai-suggestions" class="bg-gray-50 rounded p-3">
+    <h3 class="font-semibold mb-2">AI Suggestions</h3>
+    <%= simple_format(@card.ai_suggestions.presence || "No suggestions yet.") %>
+  </div>
+<% end %>
+
+

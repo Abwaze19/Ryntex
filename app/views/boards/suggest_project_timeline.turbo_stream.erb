@@ -1,0 +1,41 @@
+<%= turbo_stream.prepend "flash-messages" do %>
+  <div class="fixed top-4 right-4 bg-indigo-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-fade-in max-w-md">
+    <div class="flex items-start space-x-3">
+      <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg>
+      <div>
+        <div class="font-medium">Smart Timeline Generated! 📅</div>
+        <div class="text-sm text-indigo-100 mt-1">
+          AI has analyzed your project and optimized task scheduling for better workload balance.
+        </div>
+        <% if @workload_analysis && @workload_analysis[:recommendations].any? %>
+          <div class="text-xs text-indigo-200 mt-2">
+            <%= @workload_analysis[:recommendations].first[:message] %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Update all cards that may have received new due dates -->
+<% @board.lists.each do |list| %>
+  <% list.cards.each do |card| %>
+    <%= turbo_stream.replace dom_id(card) do %>
+      <%= render "cards/card", card: card %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<script>
+  // Auto-remove the flash message after 6 seconds (longer for more detailed message)
+  setTimeout(() => {
+    const flashMessage = document.querySelector('.animate-fade-in');
+    if (flashMessage) {
+      flashMessage.style.opacity = '0';
+      flashMessage.style.transform = 'translateX(100%)';
+      setTimeout(() => flashMessage.remove(), 300);
+    }
+  }, 6000);
+</script>

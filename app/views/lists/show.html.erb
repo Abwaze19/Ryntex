@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @list %>
+
+<div>
+  <%= link_to "Edit this list", edit_board_list_path(@list.board, @list) %> |
+  <%= link_to "Back to board", board_path(@list.board) %>
+
+  <%= button_to "Destroy this list", board_list_path(@list.board, @list), method: :delete %>
+</div>
