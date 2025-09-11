@@ -139,15 +139,20 @@ docker build -t ryntex .
 
 Current screenshots (update as needed):
 
-![Sign In](docs/screenshots/users-sign-in.png)
+### Sign In
+![Sign In](docs/screenshots/users-sign-in.png "Sign In")
 
-![Sign Up](docs/screenshots/users-sign-up.png)
+### Sign Up
+![Sign Up](docs/screenshots/users-sign-up.png "Sign Up")
 
-![Boards](docs/screenshots/boards.png)
+### Boards
+![Boards](docs/screenshots/boards.png "Boards")
 
-![Dashboard](docs/screenshots/dashboard.png)
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png "Dashboard")
 
-![Invoice](docs/screenshots/invoice.png)
+### Invoice
+![Invoice](docs/screenshots/invoice.png "Invoice PDF")
 
 ## References
 
