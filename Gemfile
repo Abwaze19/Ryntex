@@ -76,7 +76,7 @@ gem "ruby-openai", "~> 8.3"
 
 gem "lockbox", "~> 2.0"
 
-gem "faraday", "~> 2.13"
+gem "faraday", "~> 2.14"
 
 gem "invoice_printer", "~> 2.4"
 
