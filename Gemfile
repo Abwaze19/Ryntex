@@ -74,7 +74,7 @@ gem "acts_as_list", "~> 1.2"
 
 gem "ruby-openai", "~> 8.3"
 
-gem "lockbox", "~> 2.0"
+gem "lockbox", "~> 2.1"
 
 gem "faraday", "~> 2.13"
 
